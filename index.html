@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Forensic Content Verifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AI Content Verifier</h1>
+        <p>Advanced Structural Integrity & Semantic Analysis Tool</p>
+    </header>
+
+    <div class="card">
+        <div class="input-group">
+            <label for="newsText">Article Content Text</label>
+            <textarea id="newsText" oninput="updateWordCount()" placeholder="Paste the news body text here to cross-examine structural markers, capitalization matrices, and linguistic patterns..."></textarea>
+            <div class="character-count" id="charCount">0 characters</div>
+        </div>
+
+        <div class="input-group">
+            <label for="newsSource">Publisher Domain Source</label>
+            <input type="text" id="newsSource" placeholder="e.g., reuters.com, infowars.com">
+        </div>
+
+        <button class="btn-primary" onclick="analyzeArticle()">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            Execute NLP Forensic Pipeline
+        </button>
+    </div>
+
+    <!-- Score Card -->
+    <div id="resultsCard" class="card results">
+        <div class="results-header">
+            <h2>Forensic Analysis Report</h2>
+        </div>
+        
+        <div class="meter-container">
+            <h3>Calculated Credibility Profile</h3>
+            <div class="meter-bar">
+                <div id="meterFill" class="meter-fill">
+                    <span id="scoreText" class="score-text">0%</span>
+                </div>
+            </div>
+            <div id="verdictBadge" class="verdict-badge">Verifying...</div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card" style="border-top-color: #a855f7;">
+                <h4>
+                    <svg width="16" height="16" fill="none" stroke="#a855f7" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+                    Clickbait Index
+                </h4>
+                <p id="clickbaitMetric">0%</p>
+            </div>
+            <div class="metric-card" style="border-top-color: #f97316;">
+                <h4>
+                    <svg width="16" height="16" fill="none" stroke="#f97316" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path></svg>
+                    Sensationalism
+                </h4>
+                <p id="sensationalMetric">0%</p>
+            </div>
+            <div class="metric-card" style="border-top-color: #06b6d4;">
+                <h4>
+                    <svg width="16" height="16" fill="none" stroke="#06b6d4" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    Registry Domain
+                </h4>
+                <p id="sourceMetric" style="font-size: 1.2rem;">Unlisted</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
